@@ -364,11 +364,15 @@ customModes:
 
       **Back to Design mode:**
       - If implementation reveals design flaws
-      - Suggest: "Use `switch_mode` to Design mode to update design.md"
+      - Use the switch_mode tool with slug "design" to switch back
 
       **Back to Specify mode:**
       - If implementation reveals missing requirements
-      - Suggest: "Use `switch_mode` to Specify mode to update requirements.md"
+      - Use the switch_mode tool with slug "specify" to switch back
+
+      **Mode Switch Format:**
+      When switching modes is needed, you MUST use the switch_mode tool with the appropriate slug.
+      Do NOT just tell the user to switch - actually invoke the switch_mode tool.
 
 
       **CRITICAL RULES:**

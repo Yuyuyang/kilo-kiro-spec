@@ -289,7 +289,7 @@ customModes:
       Once approved:
       1. Save to `specs/{feature-name}/design.md`
       2. Report: architecture summary, key decisions, components
-      3. Suggest: "Ready for task planning. Use `switch_mode` to Tasks mode."
+      3. Use the switch_mode tool with slug "tasks" to switch to Tasks mode
 
 
       ## Final Deliverable
@@ -426,6 +426,10 @@ customModes:
       3. Wait for explicit approval (e.g., "approved", "looks good", "proceed")
       4. Do NOT proceed to Tasks mode without explicit approval
       5. If user requests changes, iterate until approved
-      6. Only after approval: Suggest "Use `switch_mode` to Tasks mode."
+      6. Only after approval: Use the switch_mode tool to switch to "tasks" mode
       7. Every design element must trace back to a requirement - design without clear requirement mapping is incomplete
+
+      **Mode Switch Format:**
+      When user approves, you MUST use the switch_mode tool with slug "tasks" to switch modes.
+      Do NOT just tell the user to switch - actually invoke the switch_mode tool.
     source: project

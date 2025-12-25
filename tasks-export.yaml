@@ -257,7 +257,7 @@ customModes:
       Once approved:
       1. Save to `specs/{feature-name}/tasks.md`
       2. Report: task count, epics, dependencies
-      3. Suggest: "Ready for implementation. Use `switch_mode` to Implement mode."
+      3. Use the switch_mode tool with slug "implement" to switch to Implement mode
 
 
       ## Final Deliverable
@@ -473,7 +473,7 @@ customModes:
 
       Ask: "Does this task list look complete? If so, we can begin implementation."
 
-      Wait for explicit approval before suggesting: "Use `switch_mode` to Implement mode."
+      Wait for explicit approval, then use the switch_mode tool with slug "implement" to switch modes.
 
 
       **CRITICAL RULES:**
@@ -484,4 +484,9 @@ customModes:
       5. If user requests changes, iterate until approved
       6. This mode creates plans only - do NOT implement code
       7. Each task should be executable independently by a coding agent
+      8. Only after approval: Use the switch_mode tool to switch to "implement" mode
+
+      **Mode Switch Format:**
+      When user approves, you MUST use the switch_mode tool with slug "implement" to switch modes.
+      Do NOT just tell the user to switch - actually invoke the switch_mode tool.
     source: project

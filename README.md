@@ -179,13 +179,13 @@ Specify: [Generates requirements.md]
 Specify: "Do the requirements look good? If so, we can move on to the design phase."
 
 User: Looks good, continue
-[Switch to Design mode]
+[Specify mode automatically switches to Design mode using switch_mode tool]
 
 Design: [Generates design.md]
 Design: "Does the design look good? If so, we can move on to task planning."
 
 User: approved
-[Switch to Tasks mode]
+[Design mode automatically switches to Tasks mode using switch_mode tool]
 
 Tasks: [Generates tasks.md]
 Tasks: "The current task list marks some tasks as optional. Would you like to keep optional tasks (faster MVP) or make all tasks required (comprehensive from start)?"
@@ -194,7 +194,7 @@ User: Keep optional tasks
 Tasks: "Does the task list look complete? If so, we can begin implementation."
 
 User: Let's go
-[Switch to Implement mode]
+[Tasks mode automatically switches to Implement mode using switch_mode tool]
 
 User: Execute task 2.1
 Implement: [Implements task 2.1]
@@ -415,13 +415,13 @@ Specify: [生成 requirements.md]
 Specify: "需求看起来完整吗？如果是，我们可以进入设计阶段。"
 
 User: 看起来不错，继续
-[切换到 Design 模式]
+[Specify 模式使用 switch_mode 工具自动切换到 Design 模式]
 
 Design: [生成 design.md]
 Design: "设计看起来完整吗？如果是，我们可以进入任务规划。"
 
 User: approved
-[切换到 Tasks 模式]
+[Design 模式使用 switch_mode 工具自动切换到 Tasks 模式]
 
 Tasks: [生成 tasks.md]
 Tasks: "当前任务列表将部分任务标记为可选。你想保留可选任务（更快 MVP）还是所有任务必选（全面覆盖）？"
@@ -430,7 +430,7 @@ User: 保留可选任务
 Tasks: "任务列表完整吗？如果是，我们可以开始实现。"
 
 User: 开始吧
-[切换到 Implement 模式]
+[Tasks 模式使用 switch_mode 工具自动切换到 Implement 模式]
 
 User: 执行任务 2.1
 Implement: [实现任务 2.1]

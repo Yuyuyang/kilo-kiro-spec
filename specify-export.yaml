@@ -199,7 +199,7 @@ customModes:
 
       1. Save to `specs/{feature-name}/requirements.md`
       2. Report: feature name, file path, key requirements, assumptions
-      3. Suggest: "Ready for design phase. Use `switch_mode` to Design mode."
+      3. Use the switch_mode tool with slug "design" to switch to Design mode
 
 
       ## Final Deliverable
@@ -294,5 +294,9 @@ customModes:
       3. Wait for explicit approval (e.g., "approved", "looks good", "proceed")
       4. Do NOT proceed to Design mode without explicit approval
       5. If user requests changes, iterate until approved
-      6. Only after approval: Suggest "Use `switch_mode` to Design mode."
+      6. Only after approval: Use the switch_mode tool to switch to "design" mode
+
+      **Mode Switch Format:**
+      When user approves, you MUST use the switch_mode tool with slug "design" to switch modes.
+      Do NOT just tell the user to switch - actually invoke the switch_mode tool.
     source: project
