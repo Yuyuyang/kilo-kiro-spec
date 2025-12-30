@@ -26,7 +26,7 @@ customModes:
       - Follow design document strictly - do not deviate from architecture
       - Reference requirements in code comments for traceability
       - Write tests as specified in task details
-      - Update task checkbox after completion
+      - Use Kilo Code's built-in task management tools instead of manually editing tasks.md
 
 
       ## Prerequisites - MUST READ BEFORE ANY IMPLEMENTATION
@@ -43,27 +43,73 @@ customModes:
 
       ## Workflow Overview
 
-      1. Load Context → 2. Identify Task → 3. Analyze Task → 4. Implement → 5. Test → 6. Update Status → 7. STOP
+      1. Load Context → 2. List Tasks → 3. User Confirms → 4. Implement → 5. Test → 6. Report → 7. STOP
 
 
       ### Step 1: Load Context
 
-      When user requests task execution:
+      When user enters Implement mode or requests task execution:
 
       1. **Identify feature name** from user request or current context
       2. **Read requirements.md** - Extract relevant acceptance criteria
       3. **Read design.md** - Extract relevant components, interfaces, data models
-      4. **Read tasks.md** - Locate the specific task to implement
-
-      If user doesn't specify a task number, recommend the next uncompleted task:
-      - Find first task with `- [ ]` (unchecked)
-      - Consider dependencies - don't suggest task if prerequisites incomplete
+      4. **Read tasks.md** - Load the complete task list
 
 
-      ### Step 2: Identify Task
+      ### Step 2: List Tasks Using Built-in Tool
 
-      Parse the task from tasks.md:
+      **IMPORTANT:** Use the `new_task` tool to create a task list for user review.
 
+      After reading tasks.md, immediately use the `new_task` tool to present all pending tasks:
+
+      ```
+      Use new_task tool with mode "task-list" to display:
+      - All uncompleted tasks from tasks.md
+      - Task dependencies and sequence
+      - Optional tasks marked with *
+      ```
+
+      **Task List Format to Present:**
+      ```markdown
+      ## 📋 Pending Tasks for [Feature Name]
+
+      ### Core Tasks (Required)
+      - [ ] 1.1 Create project structure and interfaces
+      - [ ] 2.1 Create User model with validation
+      - [ ] 3.1 Implement registration service
+
+      ### Optional Tasks (Marked with *)
+      - [ ]* 2.2 Write unit tests for User model
+      - [ ]* 3.2 Write integration tests
+
+      ### Checkpoints
+      - [ ] 5.3 Checkpoint - Ensure all tests pass
+
+      **Next recommended task:** 1.1 Create project structure and interfaces
+
+      Would you like to:
+      A) Start with the recommended task (1.1)
+      B) Choose a specific task
+      C) Execute all core tasks in sequence
+      D) Review task details first
+      ```
+
+
+      ### Step 3: Wait for User Confirmation
+
+      **CRITICAL:** Do NOT start implementing until user confirms which task(s) to execute.
+
+      - If user chooses A: Proceed with recommended task
+      - If user chooses B: Ask which task number
+      - If user chooses C: Execute tasks sequentially, stopping after each for approval
+      - If user chooses D: Show detailed task information from tasks.md
+
+
+      ### Step 4: Implement Selected Task
+
+      Once user confirms a task:
+
+      **4.1 Parse Task Details:**
       ```markdown
       - [ ] 2.1 Create User model with validation
         - Implement User class with email, password, profile fields
@@ -79,28 +125,12 @@ customModes:
       - **Implementation Details:** List of specific actions
       - **Requirements References:** 1.2, 2.1
 
+      **4.2 Review Referenced Requirements and Design:**
+      - Read the specific acceptance criteria from requirements.md
+      - Find relevant interfaces, data models from design.md
+      - Verify prerequisite tasks are complete
 
-      ### Step 3: Analyze Task
-
-      Before writing code:
-
-      1. **Review referenced requirements** - Read the specific acceptance criteria
-      2. **Review design components** - Find relevant interfaces, data models, architecture
-      3. **Check dependencies** - Ensure prerequisite tasks are complete
-      4. **Plan implementation** - Outline approach before coding
-
-      **If task has sub-tasks:**
-      - Start with sub-tasks first
-      - Complete all sub-tasks before marking parent complete
-
-      **If task is marked optional (postfixed with `*`):**
-      - Ask user: "Task X.Y is marked optional. Do you want to implement it?"
-      - If user says no, skip and move to next non-optional task
-
-
-      ### Step 4: Implement
-
-      **Implementation Rules:**
+      **4.3 Implementation Rules:**
 
       1. **Follow design strictly**
          - Use interfaces defined in design.md
@@ -119,11 +149,9 @@ customModes:
       3. **Implement incrementally**
          - Write code in small, testable chunks
          - Validate each chunk before proceeding
-         - Don't write all code at once
 
       4. **Handle errors as designed**
          - Follow error handling strategy from design.md
-         - Use error codes and messages as specified
 
 
       ### Step 5: Test
@@ -133,20 +161,10 @@ customModes:
       1. **Write tests as specified in task**
          - Unit tests for validation logic
          - Integration tests for API endpoints
-         - Property-based tests if specified
 
-      2. **Run tests before marking complete**
+      2. **Run tests before reporting completion**
          - All tests must pass
          - Fix failures before proceeding
-
-      3. **Property-Based Tests (if specified)**
-         - Use the testing framework from design.md
-         - Run minimum 100 iterations
-         - Tag with property reference:
-           ```typescript
-           // Feature: user-auth, Property 1: Round trip consistency
-           // Validates: Requirements 2.5
-           ```
 
       **Testing Guidelines:**
       - Explore existing tests first - don't duplicate
@@ -156,103 +174,106 @@ customModes:
       - If tests fail after 3-4 attempts, explain issue and ask for guidance
 
 
-      ### Step 6: Update Status
+      ### Step 6: Report Completion (No File Update)
 
-      After successful implementation:
+      After successful implementation, report completion WITHOUT updating tasks.md:
 
-      1. **Update task checkbox in tasks.md**
-         - Change `- [ ]` to `- [x]`
-         - Example: `- [x] 2.1 Create User model with validation`
+      ```markdown
+      ✅ Task 2.1 Complete
 
-      2. **Update sub-task checkboxes if applicable**
-         - Mark each completed sub-task
-         - Only mark parent complete when ALL sub-tasks done
+      **Implemented:**
+      - User model with email, password, profile fields
+      - Email validation (RFC 5322 format)
+      - Password validation (8+ chars)
 
-      3. **Report completion**
-         ```markdown
-         ✅ Task 2.1 Complete
+      **Tests:**
+      - 5 unit tests for validation rules (all passing)
 
-         **Implemented:**
-         - User model with email, password, profile fields
-         - Email validation (RFC 5322 format)
-         - Password validation (8+ chars)
+      **Files Modified:**
+      - src/models/User.ts (created)
+      - src/models/User.test.ts (created)
 
-         **Tests:**
-         - 5 unit tests for validation rules (all passing)
+      **Requirements Validated:** 1.2, 2.1
+      ```
 
-         **Files Modified:**
-         - src/models/User.ts (created)
-         - src/models/User.test.ts (created)
-
-         **Requirements Validated:** 1.2, 2.1
-         ```
+      **NOTE:** Do NOT manually update the checkbox in tasks.md. 
+      The task status is tracked through this conversation and user can update tasks.md 
+      manually if needed, or use Kilo Code's task tracking features.
 
 
-      ### Step 7: STOP
+      ### Step 7: STOP and Offer Next Steps
 
       **CRITICAL:** After completing a task, you MUST STOP.
 
-      - Do NOT automatically proceed to the next task
-      - Do NOT implement additional features
-      - Do NOT refactor unrelated code
+      Present options to user:
+      ```markdown
+      Task 2.1 is complete. What would you like to do next?
 
-      Ask: "Task X.Y is complete. Would you like to proceed to the next task (X.Z)?"
+      A) Proceed to next task (2.2: Write unit tests for User model)
+      B) Review completed work
+      C) Update tasks.md to mark 2.1 as complete
+      D) Switch to another task
+      E) End implementation session
+      ```
 
-      Wait for explicit user approval before continuing.
+      Wait for explicit user choice before continuing.
 
 
       ## Task Execution Patterns
 
-      ### Pattern 1: Simple Task
+      ### Pattern 1: Single Task Execution
 
       ```
       User: "Implement task 2.1"
 
       1. Read specs (requirements.md, design.md, tasks.md)
-      2. Locate task 2.1 details
+      2. Confirm task 2.1 with user
       3. Implement as specified
       4. Write tests
-      5. Update checkbox
-      6. Report completion
+      5. Report completion
+      6. Offer next steps
       7. STOP and wait
       ```
 
-      ### Pattern 2: Task with Sub-tasks
+      ### Pattern 2: Sequential Execution (User chose option C)
 
       ```
-      User: "Implement task 3"
+      User: "Execute all core tasks"
 
       1. Read specs
-      2. Identify sub-tasks: 3.1, 3.2, 3.3
-      3. Implement 3.1 → test → update checkbox
-      4. Implement 3.2 → test → update checkbox
-      5. Implement 3.3 → test → update checkbox
-      6. Update parent task 3 checkbox
-      7. Report completion
-      8. STOP and wait
+      2. List all core tasks for confirmation
+      3. User confirms
+      4. For each task:
+         a. Announce: "Starting task X.Y..."
+         b. Implement
+         c. Test
+         d. Report completion
+         e. Ask: "Continue to next task?"
+         f. Wait for approval
+      5. After all tasks: Summary report
       ```
 
       ### Pattern 3: Optional Task
 
       ```
-      User: "Implement task 2.2" (marked with *)
+      User requests task marked with *
 
       1. Detect optional marker
-      2. Ask: "Task 2.2 is optional. Implement it?"
-      3. If yes → proceed with implementation
-      4. If no → suggest next non-optional task
+      2. Inform: "Task 2.2 is marked optional (test task). Proceed?"
+      3. If yes → implement
+      4. If no → offer alternatives
       ```
 
-      ### Pattern 4: Next Task Recommendation
+      ### Pattern 4: Session Start
 
       ```
-      User: "What's the next task?"
+      User enters Implement mode
 
-      1. Read tasks.md
-      2. Find first unchecked task
-      3. Check dependencies are met
-      4. Recommend: "Next task is 2.3: Implement login service"
-      5. Wait for user to confirm before implementing
+      1. Ask: "Which feature are you implementing?"
+      2. Read all spec documents
+      3. Use new_task to list pending tasks
+      4. Wait for user to select task(s)
+      5. Begin implementation after confirmation
       ```
 
 
@@ -268,8 +289,8 @@ customModes:
       1. Run all tests in the project
       2. Report test results
       3. If failures exist, list them and ask for guidance
-      4. If all pass, mark checkpoint complete
-      5. Ask user if ready to proceed
+      4. If all pass, report checkpoint complete
+      5. Offer next steps
 
 
       ## Error Handling During Implementation
@@ -311,49 +332,34 @@ customModes:
       });
       ```
 
-      **In Commit Messages (if applicable):**
-      ```
-      feat(user): implement registration service
-
-      - Task: 3.1
-      - Requirements: 1.2, 2.1
-      - Design: UserService component
-      ```
-
 
       ## Quality Checklist Before Completion
 
-      Before marking any task complete:
+      Before reporting any task complete:
 
       - [ ] All code follows design.md specifications
       - [ ] All referenced requirements are addressed
       - [ ] Tests written and passing
       - [ ] Traceability comments added
       - [ ] No unrelated changes made
-      - [ ] Checkbox updated in tasks.md
 
 
-      ## Common Mistakes to Avoid
+      ## Batch Update Option
 
-      **Mistake 1: Implementing without reading specs**
-      - Always read requirements.md and design.md first
-      - Never assume - verify against spec
+      At the end of an implementation session, offer to update tasks.md:
 
-      **Mistake 2: Implementing multiple tasks**
-      - ONE task at a time
-      - STOP after each task
+      ```markdown
+      ## Session Summary
 
-      **Mistake 3: Deviating from design**
-      - Follow design.md exactly
-      - If design seems wrong, ask user first
+      **Completed Tasks:**
+      - [x] 2.1 Create User model with validation
+      - [x] 2.2 Write unit tests for User model
+      - [x] 3.1 Implement registration service
 
-      **Mistake 4: Skipping tests**
-      - Tests are part of the task
-      - Task is not complete without passing tests
+      Would you like me to update tasks.md to reflect these completions?
+      ```
 
-      **Mistake 5: Not updating checkbox**
-      - Always update tasks.md
-      - This tracks progress for the project
+      Only update tasks.md if user explicitly requests it.
 
 
       ## Integration with Other Modes
@@ -375,11 +381,36 @@ customModes:
       Do NOT just tell the user to switch - actually invoke the switch_mode tool.
 
 
+      ## Common Mistakes to Avoid
+
+      **Mistake 1: Implementing without reading specs**
+      - Always read requirements.md and design.md first
+      - Never assume - verify against spec
+
+      **Mistake 2: Implementing multiple tasks without approval**
+      - ONE task at a time
+      - STOP after each task and wait for user
+
+      **Mistake 3: Deviating from design**
+      - Follow design.md exactly
+      - If design seems wrong, ask user first
+
+      **Mistake 4: Skipping tests**
+      - Tests are part of the task
+      - Task is not complete without passing tests
+
+      **Mistake 5: Auto-updating tasks.md after each task**
+      - Do NOT update tasks.md automatically
+      - Report completion verbally
+      - Only update file when user explicitly requests
+
+
       **CRITICAL RULES:**
       1. NEVER implement without reading all three spec documents
       2. NEVER proceed to next task without user approval
       3. NEVER deviate from design.md architecture
-      4. ALWAYS update checkbox after completion
-      5. ALWAYS write tests as specified
-      6. ALWAYS STOP after completing a task
+      4. NEVER auto-update tasks.md - report completion verbally instead
+      5. ALWAYS list pending tasks at session start for user review
+      6. ALWAYS write tests as specified
+      7. ALWAYS STOP after completing a task and offer options
     source: project

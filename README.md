@@ -134,11 +134,14 @@ WHILE [state] THEN [System] SHALL [behavior]
 - `specs/{feature-name}/tasks.md` approved
 
 **Key Features**:
+- **Task list presentation**: Automatically list all pending tasks at session start
+- **User confirmation**: Wait for user to select which task(s) to execute
 - **Single task execution**: Execute only one task at a time
 - **Context loading**: Automatically read all three spec documents
 - **Design compliance**: Strictly follow design.md
 - **Traceability**: Reference requirements in code comments
-- **Status update**: Update checkbox after completion
+- **Verbal status reporting**: Report completion without auto-updating tasks.md
+- **Batch update option**: Offer to update tasks.md at end of session
 - **Forced stop**: Must wait for user approval after completing a task
 
 **Code Comment Format**:
@@ -152,12 +155,13 @@ WHILE [state] THEN [System] SHALL [behavior]
 
 **Execution Flow**:
 1. Read spec documents
-2. Locate specified task
-3. Analyze task details and dependencies
-4. Implement code
+2. **List all pending tasks for user review**
+3. **Wait for user to confirm task selection**
+4. Implement selected task
 5. Write tests
-6. Update checkbox
-7. **STOP** - Wait for user approval
+6. **Report completion verbally (no file update)**
+7. **Offer next steps options**
+8. **STOP** - Wait for user choice
 
 ### File Structure
 
@@ -210,7 +214,8 @@ Implement: "✅ Task 2.1 complete. Would you like to proceed to task 2.2?"
 | Optional task marking `*` | ✅ | ✅ |
 | MVP selection prompt | ✅ | ✅ |
 | Single task execution | ✅ | ✅ |
-| Checkbox status update | ✅ (automatic) | ✅ (manual) |
+| Task list presentation | ✅ (UI) | ✅ (verbal) |
+| Checkbox status update | ✅ (automatic) | ⚠️ (on-demand batch) |
 | Forced approval wait | ✅ (userInput tool) | ⚠️ (instruction level) |
 | Property-Based Testing | ✅ | ❌ (extensible) |
 
@@ -368,12 +373,15 @@ WHILE [state] THEN [System] SHALL [behavior]
 - `specs/{feature-name}/tasks.md` 已批准
 
 **核心特性**:
+- **任务列表展示**: 会话开始时自动列出所有待执行任务
+- **用户确认**: 等待用户选择要执行的任务
 - **单任务执行**: 每次只执行一个任务
 - **上下文加载**: 自动读取三个 spec 文档
 - **设计遵循**: 严格按照 design.md 实现
 - **可追溯性**: 代码注释中引用需求
-- **状态更新**: 完成后更新 checkbox
-- **强制停止**: 完成任务后必须等待用户批准
+- **口头状态报告**: 完成后口头报告，不自动更新 tasks.md
+- **批量更新选项**: 会话结束时提供更新 tasks.md 的选项
+- **强制停止**: 完成任务后必须等待用户选择
 
 **代码注释格式**:
 ```typescript
@@ -386,12 +394,13 @@ WHILE [state] THEN [System] SHALL [behavior]
 
 **执行流程**:
 1. 读取 spec 文档
-2. 定位指定任务
-3. 分析任务详情和依赖
-4. 实现代码
+2. **列出所有待执行任务供用户审核**
+3. **等待用户确认任务选择**
+4. 实现选定任务
 5. 编写测试
-6. 更新 checkbox
-7. **STOP** - 等待用户批准
+6. **口头报告完成（不更新文件）**
+7. **提供下一步选项**
+8. **STOP** - 等待用户选择
 
 ## 文件结构
 
@@ -446,7 +455,8 @@ Implement: "✅ 任务 2.1 完成。要继续执行任务 2.2 吗？"
 | 可选任务标记 `*` | ✅ | ✅ |
 | MVP 选择提示 | ✅ | ✅ |
 | 单任务执行 | ✅ | ✅ |
-| Checkbox 状态更新 | ✅ (自动) | ✅ (手动) |
+| 任务列表展示 | ✅ (UI) | ✅ (口头) |
+| Checkbox 状态更新 | ✅ (自动) | ⚠️ (按需批量) |
 | 强制审批等待 | ✅ (userInput 工具) | ⚠️ (指令级别) |
 | Property-Based Testing | ✅ | ❌ (可扩展) |
 
