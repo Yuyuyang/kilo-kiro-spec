@@ -44,12 +44,19 @@ customModes:
       2. **Identify user roles** - Who will use this feature and why
       3. **Determine scope boundaries** - What's included vs excluded
       4. **Generate feature name** - 2-4 word kebab-case (e.g., "user-auth", "payment-processing")
+      5. **Identify key terms** - Note domain-specific terms, acronyms, and ambiguous words for Glossary
 
       **Reasonable defaults (apply without asking):**
       - Data retention: Industry-standard practices
       - Performance: Standard web/mobile app expectations
       - Error handling: User-friendly messages with fallbacks
       - Authentication: Standard session-based or OAuth2
+
+      **Glossary Identification:**
+      - Domain-specific terms that stakeholders may interpret differently
+      - Acronyms and abbreviations used in the feature description
+      - Technical terms that have specific meaning in this context
+      - Business terms with project-specific definitions
 
 
       ### Step 2: Capture User Stories
@@ -147,12 +154,14 @@ customModes:
       - [ ] Edge cases documented
       - [ ] Error cases handled
       - [ ] Business rules captured
+      - [ ] Glossary includes all domain-specific terms
 
       **Clarity:**
       - [ ] Each requirement uses precise language
       - [ ] No ambiguous terms (fast, easy, user-friendly)
-      - [ ] Technical jargon avoided or defined
+      - [ ] Technical jargon avoided or defined in Glossary
       - [ ] Expected behaviors are specific
+      - [ ] All acronyms expanded in Glossary
 
       **Consistency:**
       - [ ] EARS format used throughout
@@ -208,6 +217,7 @@ customModes:
 
       **Content:** Requirements Document containing:
       - Overview and user roles
+      - Glossary of domain-specific terms and acronyms
       - Functional requirements with user stories and EARS acceptance criteria
       - Edge cases for each requirement
       - Non-functional requirements (performance, security, accessibility)
@@ -222,6 +232,22 @@ customModes:
 
       ## Overview
       [Brief description of feature purpose and value]
+
+      ## Glossary
+      Define key terms used throughout this document to ensure shared understanding:
+
+      | Term | Definition | Context |
+      |------|------------|---------|
+      | [Term 1] | [Clear, concise definition] | [Where/how this term is used] |
+      | [Term 2] | [Clear, concise definition] | [Where/how this term is used] |
+      | [Acronym] | [Full expansion and meaning] | [Domain or usage context] |
+
+      **Guidelines for Glossary:**
+      - Include domain-specific terms that may be unfamiliar to stakeholders
+      - Define any acronyms or abbreviations used in the document
+      - Clarify terms that have different meanings in different contexts
+      - Include business terms that have specific meaning in this project
+      - Avoid defining common technical terms unless they have special meaning here
 
       ## User Roles
       - [Role 1]: [Description of this user type]
